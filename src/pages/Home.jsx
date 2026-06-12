@@ -22,26 +22,51 @@ function Home() {
   return (
     <>
       <Navbar />
-      
+
       {/* Hero Section */}
-      <section id="home" className="section" style={{ minHeight: '100vh', paddingTop: '80px', background: 'radial-gradient(circle at 50% -20%, var(--accent-glow), transparent 60%)' }}>
-        <div className="container flex flex-col items-center" style={{ textAlign: 'center' }}>
-          <div className="animate-fade-in" style={{ maxWidth: '800px' }}>
+      <section id="home" className="section" style={{ minHeight: '100vh', paddingTop: '80px', background: 'radial-gradient(circle at 50% -20%, var(--accent-glow), transparent 60%)', alignItems: 'center' }}>
+        <div className="container" style={{ display: 'flex', flexWrap: 'wrap-reverse', alignItems: 'center', justifyContent: 'space-between', gap: '3rem' }}>
+
+          <div className="animate-fade-in" style={{ flex: '1 1 500px' }}>
             <h2 style={{ fontSize: '1rem', color: 'var(--accent-color)', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '1rem', fontWeight: 600 }}>
               Data & System Analyst | Operations Support | Business Process Improvement
             </h2>
-            <h1 style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', fontWeight: 800, lineHeight: 1.1, marginBottom: '1.5rem', letterSpacing: '-1px' }}>
-              Hi, I'm <br/>
+            <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 800, lineHeight: 1.1, marginBottom: '1.5rem', letterSpacing: '-1px' }}>
+              Hi, I'm <br />
               <span className="text-gradient">Ahmad Aulia Dhaksina Arga</span>
             </h1>
-            <p style={{ fontSize: '1.125rem', color: 'var(--text-secondary)', marginBottom: '2.5rem', maxWidth: '650px', margin: '0 auto 2.5rem auto' }}>
+            <p style={{ fontSize: '1.125rem', color: 'var(--text-secondary)', marginBottom: '2.5rem', maxWidth: '650px' }}>
               Profesional IT yang terbiasa mengolah data dan membangun web development. Saya bersemangat memecahkan masalah kompleks melalui teknologi dan analisis data yang akurat.
             </p>
-            <div className="flex gap-4 justify-center" style={{ flexWrap: 'wrap' }}>
+            <div className="flex gap-4" style={{ flexWrap: 'wrap' }}>
               <a href="#experience" className="btn-primary">Lihat Pengalaman</a>
               <a href="#contact" className="btn-secondary">Hubungi Saya</a>
             </div>
           </div>
+
+          <div className="animate-fade-in" style={{ flex: '1 1 300px', display: 'flex', justifyContent: 'center', position: 'relative' }}>
+            <div style={{ position: 'relative', width: '100%', maxWidth: '380px', aspectRatio: '3/4' }}>
+              {/* Glow effect behind image */}
+              <div style={{ position: 'absolute', inset: '-5%', background: 'var(--accent-glow)', filter: 'blur(50px)', borderRadius: '30%', zIndex: 0 }}></div>
+              {/* Profile Image */}
+              <img
+                src="/profile.png"
+                alt="Ahmad Arga Profil"
+                style={{
+                  position: 'relative',
+                  zIndex: 1,
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: 'top center',
+                  borderRadius: '32px',
+                  border: '1px solid var(--glass-border)',
+                  boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)'
+                }}
+              />
+            </div>
+          </div>
+
         </div>
       </section>
 
@@ -64,7 +89,7 @@ function Home() {
                 </div>
               </div>
             </div>
-            
+
             {/* Skills */}
             <div className="flex flex-col gap-6">
               <div className="glass" style={{ padding: '1.5rem', borderRadius: '16px' }}>
@@ -96,9 +121,9 @@ function Home() {
       <section id="experience" className="section">
         <div className="container" style={{ maxWidth: '800px' }}>
           <h2 className="section-title text-gradient">Pengalaman Kerja</h2>
-          
+
           <div style={{ paddingLeft: '1rem' }}>
-            
+
             {/* Exp 1 */}
             <div className="timeline-item">
               <div className="timeline-dot"></div>

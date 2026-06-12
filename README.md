@@ -1,16 +1,86 @@
-# React + Vite
+# Website Sederhana ReactJS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Website edukasi sederhana dengan fitur login dan sign up.
 
-Currently, two official plugins are available:
+## Fitur yang Ditambahkan
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 1. Authentication System
+- **Login Page** (`/login`) - Halaman untuk masuk dengan email dan password
+- **Sign Up Page** (`/signup`) - Halaman untuk membuat akun baru
+- **AuthContext** - Context untuk mengelola state authentication di seluruh aplikasi
 
-## React Compiler
+### 2. Form Validation
+- **Sign Up:**
+  - Username validation (minimal 3 karakter, tidak boleh kosong)
+  - Email validation (format email yang benar)
+  - Password minimal 6 karakter
+  - Password confirmation (harus cocok)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Login:**
+  - Username dan password validation
 
-## Expanding the ESLint configuration
+### 3. Navigation
+- Navbar terintegrasi dengan authentication state
+- Tombol Login dan Sign Up untuk user yang belum login
+- Tampilkan username dan tombol Logout untuk user yang sudah login
+- Link ke halaman Home, Courses, Tutors, Partners, Contact
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 4. Data Storage
+- Menggunakan localStorage untuk menyimpan data user
+- Format: `users` array di localStorage untuk semua registered users
+- Format: `currentUser` di localStorage untuk user yang sedang login
+
+## Cara Menggunakan
+
+### Dev Server
+```bash
+npm run dev
+```
+Server akan berjalan di `http://localhost:5173`
+
+### Testing
+1. **Sign Up:**
+   - Navigasi ke `/signup`
+   - Isi form dengan username (minimal 3 karakter), email, password (minimal 6 karakter)
+   - Klik tombol "Daftar"
+   - Otomatis akan login dan diarahkan ke home page
+
+2. **Login:**
+   - Navigasi ke `/login` atau klik tombol "Login" di navbar
+   - Isi username dan password yang sudah terdaftar
+   - Klik tombol "Masuk"
+   - Akan diarahkan ke home page
+
+3. **Logout:**
+   - Klik tombol "Logout" di navbar
+   - Data user akan dihapus dari localStorage
+
+## File yang Ditambahkan/Diubah
+
+### File Baru:
+- `src/context/AuthContext.jsx` - Auth context provider dan hooks
+- `src/pages/Signup.jsx` - Sign Up page component
+- `src/styles/Login.css` - Styling untuk login page
+- `src/styles/Signup.css` - Styling untuk signup page
+
+### File yang Diubah:
+- `src/App.jsx` - Setup React Router dan AuthProvider
+- `src/pages/Login.jsx` - Update form menggunakan email
+- `src/components/Navbar.jsx` - Integrasi dengan auth state
+- `src/styles/Navbar.css` - Styling untuk logout button
+
+## Build
+```bash
+npm run build
+```
+
+## Preview Build
+```bash
+npm run preview
+```
+
+## Catatan
+- Authenticasi ini menggunakan localStorage (client-side only)
+- Untuk production, gunakan backend API dengan proper security
+- Password disimpan dalam plain text (hanya untuk demo)
+

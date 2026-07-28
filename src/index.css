@@ -47,6 +47,7 @@ ul {
 .text-gradient {
   background: linear-gradient(to right, #ffffff, #9ca3af);
   -webkit-background-clip: text;
+  background-clip: text;
   color: transparent;
 }
 
@@ -174,3 +175,6 @@ ul {
   .section-title { font-size: 2rem; }
   .grid-cols-2 { grid-template-columns: 1fr !important; }
 }
+
+
+
